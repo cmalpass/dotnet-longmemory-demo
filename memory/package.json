@@ -1,0 +1,10 @@
+{
+  "name": "dotnet-longmemory-service",
+  "private": true,
+  "scripts": {
+    "start": "longmemory serve"
+  },
+  "dependencies": {
+    "longmemory": "2.1.0"
+  }
+}

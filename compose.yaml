@@ -1,0 +1,35 @@
+services:
+  memory:
+    build: ./memory
+    environment:
+      LONGMEMORY_HOST: 0.0.0.0
+      LONGMEMORY_PORT: "7331"
+      LONGMEMORY_DB_PATH: /data/longmemory.db
+      LONGMEMORY_API_KEY: local-synthetic-demo
+      LONGMEMORY_MCP_HTTP: "false"
+      LONGMEMORY_TELEMETRY: "false"
+      LONGMEMORY_ENABLE_COLD_LOG: "false"
+      LONGMEMORY_EMBEDDING_PROVIDER: synthetic
+      LONGMEMORY_EMBEDDING_TIER: fast
+      LONGMEMORY_EMBEDDING_DIMENSION: "256"
+    volumes:
+      - memories:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:7331/health').then(async r => { if (!r.ok || !(await r.json()).data.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  replay:
+    build: .
+    environment:
+      LONGMEMORY_URL: http://memory:7331/
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      memory:
+        condition: service_healthy
+
+volumes:
+  memories:

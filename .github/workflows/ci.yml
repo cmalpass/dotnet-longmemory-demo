@@ -1,0 +1,28 @@
+name: Verify replay
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore LongMemoryDemo.sln --locked-mode
+      - run: dotnet build LongMemoryDemo.sln -c Release --no-restore
+      - run: dotnet test LongMemoryDemo.sln -c Release --no-build
+      - run: |
+          mkdir -p results
+          docker compose --progress quiet run --rm -T --build replay > results/replay.json
+          python3 tests/verify_replay.py results/replay.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay
+          path: results/replay.json
+      - if: always()
+        run: docker compose down --volumes
