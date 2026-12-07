@@ -2,7 +2,7 @@
 
 A support assistant starts with email alerts and French reports. A user changes alerts to chat. This .NET 10 console replay asks what Cavira LongMemory kept, what it returned for a report-language question, and what went into the answer prompt. It also compares chronological and delayed delivery of three changes to one preference.
 
-[Article draft and research](https://github.com/cmalpass/chrismalpass.com/issues/86) · [Recorded runs](docs/evidence/README.md)
+[Companion article](https://chrismalpass.net/posts/dotnet-agent-memory-longmemory/) · [Recorded runs](docs/evidence/README.md)
 
 ## What the replay observes
 
