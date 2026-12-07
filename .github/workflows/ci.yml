@@ -19,6 +19,7 @@ jobs:
           mkdir -p results
           docker compose --progress quiet run --rm -T --build replay > results/replay.json
           python3 tests/verify_replay.py results/replay.json
+      - run: sh tests/verify_restart.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

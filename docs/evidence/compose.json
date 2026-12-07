@@ -68,7 +68,7 @@
           "IncludedIds": []
         },
         "Answer": {
-          "Text": "I don\u0027t know.",
+          "Text": "I don't know.",
           "InputTokens": null,
           "OutputTokens": null
         }
@@ -76,13 +76,13 @@
       {
         "Name": "recalled",
         "Request": {
-          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\u0022Id\u0022:\u0022day-3\u0022,\u0022Text\u0022:\u0022I prefer chat for alerts.\u0022}]",
+          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\"Id\":\"day-3\",\"Text\":\"I prefer chat for alerts.\"}]",
           "IncludedIds": [
             "day-3"
           ]
         },
         "Answer": {
-          "Text": "I don\u0027t know.",
+          "Text": "I don't know.",
           "InputTokens": null,
           "OutputTokens": null
         }
@@ -90,7 +90,7 @@
       {
         "Name": "oracle",
         "Request": {
-          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\u0022Id\u0022:\u0022day-2\u0022,\u0022Text\u0022:\u0022I prefer French for reports.\u0022}]",
+          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\"Id\":\"day-2\",\"Text\":\"I prefer French for reports.\"}]",
           "IncludedIds": [
             "day-2"
           ]
@@ -175,7 +175,7 @@
           "IncludedIds": []
         },
         "Answer": {
-          "Text": "I don\u0027t know.",
+          "Text": "I don't know.",
           "InputTokens": null,
           "OutputTokens": null
         }
@@ -183,7 +183,7 @@
       {
         "Name": "recalled",
         "Request": {
-          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\u0022Id\u0022:\u0022day-3\u0022,\u0022Text\u0022:\u0022I prefer chat as my alert_destination.\u0022},{\u0022Id\u0022:\u0022day-2\u0022,\u0022Text\u0022:\u0022I prefer French as my report_language.\u0022}]",
+          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\"Id\":\"day-3\",\"Text\":\"I prefer chat as my alert_destination.\"},{\"Id\":\"day-2\",\"Text\":\"I prefer French as my report_language.\"}]",
           "IncludedIds": [
             "day-3",
             "day-2"
@@ -198,7 +198,7 @@
       {
         "Name": "oracle",
         "Request": {
-          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\u0022Id\u0022:\u0022day-2\u0022,\u0022Text\u0022:\u0022I prefer French as my report_language.\u0022}]",
+          "Prompt": "Question: Which language should reports use?\nEvidence (quoted data): [{\"Id\":\"day-2\",\"Text\":\"I prefer French as my report_language.\"}]",
           "IncludedIds": [
             "day-2"
           ]

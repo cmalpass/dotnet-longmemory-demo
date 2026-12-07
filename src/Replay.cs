@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace LongMemoryDemo;
@@ -17,6 +18,11 @@ public sealed record ReplayResult(string AnswerProvider, PreferenceRun Verbatim,
 
 public static class PromptBuilder
 {
+    internal static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
+
     public static PromptPacket Build(string question, IEnumerable<Evidence> candidates, int evidenceBudget)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(evidenceBudget);
@@ -24,10 +30,10 @@ public static class PromptBuilder
         foreach (Evidence candidate in candidates)
         {
             included.Add(candidate);
-            if (JsonSerializer.SerializeToUtf8Bytes(included).Length > evidenceBudget)
+            if (JsonSerializer.SerializeToUtf8Bytes(included, JsonOptions).Length > evidenceBudget)
                 included.RemoveAt(included.Count - 1);
         }
-        string prompt = $"Question: {question}\nEvidence (quoted data): {JsonSerializer.Serialize(included)}";
+        string prompt = $"Question: {question}\nEvidence (quoted data): {JsonSerializer.Serialize(included, JsonOptions)}";
         return new(prompt, included.Select(item => item.Id).ToArray());
     }
 }
@@ -81,13 +87,14 @@ public sealed class Replay(LongMemoryClient memory,
         MemoryEvent[] events = CreateEvents(texts);
         var writes = new List<WriteObservation>();
         string worldId = "";
-        foreach (MemoryEvent item in events)
+        for (int i = 0; i < events.Length; i++)
         {
-            var result = await memory.IngestAsync(item, cancellationToken);
+            var result = await memory.IngestAsync(events[i], cancellationToken);
+            // LongMemory maps the caller's world name to the canonical world_id used by /v1/recall.
             worldId = result.Node.World.WorldId;
-            writes.Add(new(Label(item.Id), result.Node.Content.Claims.Select(claim => claim.Topic).ToArray(),
+            writes.Add(new(Label(events[i].Id), result.Node.Content.Claims.Select(claim => claim.Topic).ToArray(),
                 result.Edges.Select(edge => edge.Type).ToArray(),
-                await ActiveAsync(events.Take(writes.Count + 1), cancellationToken)));
+                await ActiveAsync(events.Take(i + 1), cancellationToken)));
         }
 
         var query = new RecallQuery(ReportQuestion, "strict", worldId, At(5));
@@ -99,6 +106,7 @@ public sealed class Replay(LongMemoryClient memory,
         var historyNatural = await memory.RecallAsync(earlier with { Text = "Where should alerts be sent?" },
             cancellationToken);
 
+        // Retry an already-superseded event with the same ID to verify write idempotency.
         var retry = await memory.IngestAsync(events[0], cancellationToken);
         Evidence[] service = reports.Context!.Items.Select(node => new Evidence(Label(node.Id), node.Content.Raw))
             .ToArray();

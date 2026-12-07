@@ -5,7 +5,7 @@ services:
       LONGMEMORY_HOST: 0.0.0.0
       LONGMEMORY_PORT: "7331"
       LONGMEMORY_DB_PATH: /data/longmemory.db
-      LONGMEMORY_API_KEY: local-synthetic-demo
+      LONGMEMORY_API_KEY: ${LONGMEMORY_API_KEY:-local-synthetic-demo}
       LONGMEMORY_MCP_HTTP: "false"
       LONGMEMORY_TELEMETRY: "false"
       LONGMEMORY_ENABLE_COLD_LOG: "false"
@@ -23,6 +23,7 @@ services:
     build: .
     environment:
       LONGMEMORY_URL: http://memory:7331/
+      LONGMEMORY_API_KEY: ${LONGMEMORY_API_KEY:-local-synthetic-demo}
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-}
     extra_hosts:
